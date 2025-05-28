@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://web.asezor.com/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://web.asezor.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://web.asezor.com/">
+      <s:element name="PruebaWS">
+        <s:complexType />
+      </s:element>
+      <s:element name="PruebaWSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PruebaWSResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddEvidencia">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="archivo64" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nombre" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="id_compra" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="almacen" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="no_comprobante" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddEvidenciaResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddEvidenciaResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="PruebaWSSoapIn">
+    <wsdl:part name="parameters" element="tns:PruebaWS" />
+  </wsdl:message>
+  <wsdl:message name="PruebaWSSoapOut">
+    <wsdl:part name="parameters" element="tns:PruebaWSResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddEvidenciaSoapIn">
+    <wsdl:part name="parameters" element="tns:AddEvidencia" />
+  </wsdl:message>
+  <wsdl:message name="AddEvidenciaSoapOut">
+    <wsdl:part name="parameters" element="tns:AddEvidenciaResponse" />
+  </wsdl:message>
+  <wsdl:portType name="WS_EvidenciasTiendaSoap">
+    <wsdl:operation name="PruebaWS">
+      <wsdl:input message="tns:PruebaWSSoapIn" />
+      <wsdl:output message="tns:PruebaWSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddEvidencia">
+      <wsdl:input message="tns:AddEvidenciaSoapIn" />
+      <wsdl:output message="tns:AddEvidenciaSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="WS_EvidenciasTiendaSoap" type="tns:WS_EvidenciasTiendaSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PruebaWS">
+      <soap:operation soapAction="http://web.asezor.com/PruebaWS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddEvidencia">
+      <soap:operation soapAction="http://web.asezor.com/AddEvidencia" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="WS_EvidenciasTiendaSoap12" type="tns:WS_EvidenciasTiendaSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PruebaWS">
+      <soap12:operation soapAction="http://web.asezor.com/PruebaWS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddEvidencia">
+      <soap12:operation soapAction="http://web.asezor.com/AddEvidencia" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WS_EvidenciasTienda">
+    <wsdl:port name="WS_EvidenciasTiendaSoap" binding="tns:WS_EvidenciasTiendaSoap">
+      <soap:address location="https://web.asezor.com/WS_EvidenciasTienda/WS_EvidenciasTienda.asmx" />
+    </wsdl:port>
+    <wsdl:port name="WS_EvidenciasTiendaSoap12" binding="tns:WS_EvidenciasTiendaSoap12">
+      <soap12:address location="https://web.asezor.com/WS_EvidenciasTienda/WS_EvidenciasTienda.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

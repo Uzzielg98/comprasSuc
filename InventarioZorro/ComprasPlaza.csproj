@@ -1,0 +1,504 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{43EE36AA-9B97-42E2-BC53-8A3E92B5A08A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ComprasPlaza</RootNamespace>
+    <AssemblyName>ComprasPlaza</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>InventarioZorro.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.9.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.9\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.0.0.999, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.0.0\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\iTextSharp.5.5.13.3\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp.pdfa, Version=5.5.13.3, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>..\packages\itextsharp.pdfa.5.5.13.3\lib\itextsharp.pdfa.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Newtonsoft.Json, Version=7.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.7.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.4.1.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.4.1\lib\net45\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Data\apiAltaCompetencias.cs" />
+    <Compile Include="App_Code\ApiClient.cs" />
+    <Compile Include="App_Code\cls_Color.cs" />
+    <Compile Include="App_Code\Cls_DBHelper.cs" />
+    <Compile Include="App_Code\Datos_Usuario_Login.cs" />
+    <Compile Include="App_Code\Repository.cs" />
+    <Compile Include="App_Code\SortBL.cs" />
+    <Compile Include="App_Data\cls_NPOI.cs" />
+    <Compile Include="App_Data\cls_Mensaje.cs" />
+    <Compile Include="App_Data\PDF_ComprasPlazaCaja.cs" />
+    <Compile Include="App_Data\PDF_ComprasPlaza.cs" />
+    <Compile Include="App_Data\cls_EnvioCorreo.cs" />
+    <Compile Include="App_Data\clsAPI.cs" />
+    <Compile Include="Connected Services\WS_EvidenciasTienda\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\PerTextBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\PerTextBox.Designer.cs">
+      <DependentUpon>PerTextBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Enums\Enum_Estatus.cs" />
+    <Compile Include="Modals\VM_Evidencias.cs" />
+    <Compile Include="Modals\VW_Articulos.cs" />
+    <Compile Include="Modals\VW_ClaveValor.cs" />
+    <Compile Include="Modals\VW_Competencia.cs" />
+    <Compile Include="Modals\VW_CompraDet.cs" />
+    <Compile Include="Modals\VW_CompraDetVizor.cs" />
+    <Compile Include="Modals\VW_CompraHdr.cs" />
+    <Compile Include="Modals\VW_Detalle.cs" />
+    <Compile Include="Modals\VW_Header.cs" />
+    <Compile Include="Modals\VW_InfoReporte.cs" />
+    <Compile Include="Modals\VW_SUCURSALESCOMP.cs" />
+    <Compile Include="Modals\VW_Tabla.cs" />
+    <Compile Include="Pantalla Compras\frm_chequeo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_chequeo.Designer.cs">
+      <DependentUpon>frm_chequeo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_Competencias.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_Competencias.designer.cs">
+      <DependentUpon>frm_Competencias.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_comprasPlaza.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_comprasPlaza.Designer.cs">
+      <DependentUpon>frm_comprasPlaza.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_consultaVizor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_consultaVizor.Designer.cs">
+      <DependentUpon>frm_consultaVizor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_consultaCompras.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantalla Compras\frm_consultaCompras.Designer.cs">
+      <DependentUpon>frm_consultaCompras.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Desueros\frm_MovInv_BusquedaFoliosPorCancelarDesueros.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Desueros\frm_MovInv_BusquedaFoliosPorCancelarDesueros.Designer.cs">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarDesueros.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Desueros\frm_Cancelacion_Mov_Desueros.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Desueros\frm_Cancelacion_Mov_Desueros.Designer.cs">
+      <DependentUpon>frm_Cancelacion_Mov_Desueros.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Unitario\frm_MovInv_BusquedaFoliosPorCancelarUnitarios.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Unitario\frm_MovInv_BusquedaFoliosPorCancelarUnitarios.Designer.cs">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarUnitarios.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Uno_a_Uno\frm_Cancelacion_1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Uno_a_Uno\frm_Cancelacion_1.Designer.cs">
+      <DependentUpon>frm_Cancelacion_1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\SACAFI\frm_Cancelacion_Mov_cambiosFisicos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\SACAFI\frm_Cancelacion_Mov_cambiosFisicos.Designer.cs">
+      <DependentUpon>frm_Cancelacion_Mov_cambiosFisicos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_Confirma_JefeCategoria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_Confirma_JefeCategoria.Designer.cs">
+      <DependentUpon>frm_Confirma_JefeCategoria.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantalla Kardex\frm_Kardex.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantalla Kardex\frm_Kardex.Designer.cs">
+      <DependentUpon>frm_Kardex.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Recorte\frm_Cancelacion_Mov_Pedaceria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Recorte\frm_Cancelacion_Mov_Pedaceria.Designer.cs">
+      <DependentUpon>frm_Cancelacion_Mov_Pedaceria.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Pedaceria\frm_MovInv_BusquedaFoliosPorCancelarPedaceria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Pedaceria\frm_MovInv_BusquedaFoliosPorCancelarPedaceria.Designer.cs">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarPedaceria.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Granel\frm_MovInv_BusquedaFoliosPorCancelarGranel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Granel\frm_MovInv_BusquedaFoliosPorCancelarGranel.Designer.cs">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarGranel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Granel\frm_Cancelacion_Mov_Granel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Granel\frm_Cancelacion_Mov_Granel.Designer.cs">
+      <DependentUpon>frm_Cancelacion_Mov_Granel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Merma\frm_MovInv_BusquedaFoliosPorCancelarMerma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Pantallas Cancelacion Merma\frm_MovInv_BusquedaFoliosPorCancelarMerma.Designer.cs">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarMerma.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Merma\frm_Cancelacion_Mov_Merma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Cancelacion\Merma\frm_Cancelacion_Mov_Merma.Designer.cs">
+      <DependentUpon>frm_Cancelacion_Mov_Merma.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Diferencias\Mov. Inventarios por Pza\frm_Diferencia_Art_Mov_Inv_Doble.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Diferencias\Mov. Inventarios por Pza\frm_Diferencia_Art_Mov_Inv_Doble.Designer.cs">
+      <DependentUpon>frm_Diferencia_Art_Mov_Inv_Doble.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_AltaArticulos_Doble.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_AltaArticulos_Doble.Designer.cs">
+      <DependentUpon>frm_Almacen_AltaArticulos_Doble.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Mov. Inventarios por Pza\frm_MovInv_BusquedaFoliosPendientes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Busqueda\Mov. Inventarios por Pza\frm_MovInv_BusquedaFoliosPendientes.Designer.cs">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPendientes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Reportes\Mov. Inventarios por Pza\frm_Reporte_MovInv.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Reportes\Mov. Inventarios por Pza\frm_Reporte_MovInv.Designer.cs">
+      <DependentUpon>frm_Reporte_MovInv.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Impresión\Mov. Inventarios por Pza\frm_ImpresionPDF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Impresión\Mov. Inventarios por Pza\frm_ImpresionPDF.Designer.cs">
+      <DependentUpon>frm_ImpresionPDF.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_BuscaTpoTraContraPartida.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_BuscaTpoTraContraPartida.Designer.cs">
+      <DependentUpon>frm_BuscaTpoTraContraPartida.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Diferencias\Mov. Inventarios por Pza\frm_Diferencia_Art_Mov_Inv.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Diferencias\Mov. Inventarios por Pza\frm_Diferencia_Art_Mov_Inv.Designer.cs">
+      <DependentUpon>frm_Diferencia_Art_Mov_Inv.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_ConfirmaImpresion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_ConfirmaImpresion.Designer.cs">
+      <DependentUpon>frm_ConfirmaImpresion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modals\invmdt.cs" />
+    <Compile Include="Modals\invmhd.cs" />
+    <Compile Include="Modals\Articulos.cs" />
+    <Compile Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_AltaArticulos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_AltaArticulos.Designer.cs">
+      <DependentUpon>frm_Almacen_AltaArticulos.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_MovInventarioXPza.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_MovInventarioXPza.Designer.cs">
+      <DependentUpon>frm_Almacen_MovInventarioXPza.cs</DependentUpon>
+    </Compile>
+    <Compile Include="App_Code\connectService.cs" />
+    <Compile Include="App_Code\getData.cs" />
+    <Compile Include="App_Data\ControlInterfaz.cs" />
+    <Compile Include="frm_Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Login.Designer.cs">
+      <DependentUpon>frm_Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frm_Panel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_Panel.Designer.cs">
+      <DependentUpon>frm_Panel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="App_Data\PDF_Mov_Inv.cs" />
+    <Compile Include="App_Data\PDF_Mov_Inv_ComprasEnPlaza.cs" />
+    <Compile Include="App_Data\PDF_ComprasPlazaPza.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Controles\PerTextBox.resx">
+      <DependentUpon>PerTextBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantalla Compras\frm_chequeo.resx">
+      <DependentUpon>frm_chequeo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantalla Compras\frm_Competencias.resx">
+      <DependentUpon>frm_Competencias.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantalla Compras\frm_comprasPlaza.resx">
+      <DependentUpon>frm_comprasPlaza.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantalla Compras\frm_consultaVizor.resx">
+      <DependentUpon>frm_consultaVizor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantalla Compras\frm_consultaCompras.resx">
+      <DependentUpon>frm_consultaCompras.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Busqueda\Pantallas Cancelacion Desueros\frm_MovInv_BusquedaFoliosPorCancelarDesueros.resx">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarDesueros.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Busqueda\Pantallas Cancelacion Unitario\frm_MovInv_BusquedaFoliosPorCancelarUnitarios.resx">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarUnitarios.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantalla Kardex\frm_Kardex.resx">
+      <DependentUpon>frm_Kardex.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_AltaArticulos_Doble.resx">
+      <DependentUpon>frm_Almacen_AltaArticulos_Doble.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Busqueda\Mov. Inventarios por Pza\frm_MovInv_BusquedaFoliosPendientes.resx">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPendientes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Busqueda\Pantallas Cancelacion Granel\frm_MovInv_BusquedaFoliosPorCancelarGranel.resx">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarGranel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Busqueda\Pantallas Cancelacion Merma\frm_MovInv_BusquedaFoliosPorCancelarMerma.resx">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarMerma.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Busqueda\Pantallas Cancelacion Pedaceria\frm_MovInv_BusquedaFoliosPorCancelarPedaceria.resx">
+      <DependentUpon>frm_MovInv_BusquedaFoliosPorCancelarPedaceria.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Cancelacion\Desueros\frm_Cancelacion_Mov_Desueros.resx">
+      <DependentUpon>frm_Cancelacion_Mov_Desueros.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Cancelacion\Granel\frm_Cancelacion_Mov_Granel.resx">
+      <DependentUpon>frm_Cancelacion_Mov_Granel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Cancelacion\Merma\frm_Cancelacion_Mov_Merma.resx">
+      <DependentUpon>frm_Cancelacion_Mov_Merma.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Cancelacion\Recorte\frm_Cancelacion_Mov_Pedaceria.resx">
+      <DependentUpon>frm_Cancelacion_Mov_Pedaceria.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Cancelacion\SACAFI\frm_Cancelacion_Mov_cambiosFisicos.resx">
+      <DependentUpon>frm_Cancelacion_Mov_cambiosFisicos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Cancelacion\Uno_a_Uno\frm_Cancelacion_1.resx">
+      <DependentUpon>frm_Cancelacion_1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_Confirma_JefeCategoria.resx">
+      <DependentUpon>frm_Confirma_JefeCategoria.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Diferencias\Mov. Inventarios por Pza\frm_Diferencia_Art_Mov_Inv.resx">
+      <DependentUpon>frm_Diferencia_Art_Mov_Inv.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_AltaArticulos.resx">
+      <DependentUpon>frm_Almacen_AltaArticulos.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Almacen\Mov. Inventarios por Pza\frm_Almacen_MovInventarioXPza.resx">
+      <DependentUpon>frm_Almacen_MovInventarioXPza.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Login.resx">
+      <DependentUpon>frm_Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frm_Panel.resx">
+      <DependentUpon>frm_Panel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_BuscaTpoTraContraPartida.resx">
+      <DependentUpon>frm_BuscaTpoTraContraPartida.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Confirmacion\Mov. Inventarios por Pza\frm_ConfirmaImpresion.resx">
+      <DependentUpon>frm_ConfirmaImpresion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Diferencias\Mov. Inventarios por Pza\frm_Diferencia_Art_Mov_Inv_Doble.resx">
+      <DependentUpon>frm_Diferencia_Art_Mov_Inv_Doble.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pantallas Impresión\Mov. Inventarios por Pza\frm_ImpresionPDF.resx">
+      <DependentUpon>frm_ImpresionPDF.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Pantallas Reportes\Mov. Inventarios por Pza\frm_Reporte_MovInv.resx">
+      <DependentUpon>frm_Reporte_MovInv.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Connected Services\WS_EvidenciasTienda\ComprasPlaza.WS_EvidenciasTienda.AddEvidenciaResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\WS_EvidenciasTienda\ComprasPlaza.WS_EvidenciasTienda.PruebaWSResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\WS_EvidenciasTienda\WS_EvidenciasTienda1.wsdl" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Connected Services\WS_EvidenciasTienda\configuration91.svcinfo" />
+    <None Include="Connected Services\WS_EvidenciasTienda\configuration.svcinfo" />
+    <None Include="Connected Services\WS_EvidenciasTienda\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\WS_EvidenciasTienda\WS_EvidenciasTienda1.disco" />
+    <Content Include="Imagenes\busquedaReporte.png" />
+    <Content Include="Imagenes\Eliminar.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Imagenes\folder_01_064x064.png" />
+    <Content Include="Imagenes\folder_01_072x072.png" />
+    <Content Include="Imagenes\folder_01_128x128.png" />
+    <Content Include="Imagenes\folder_01_256x256.png" />
+    <Content Include="Imagenes\folioPendiente.png" />
+    <Content Include="Imagenes\Impresion_032x032.png" />
+    <Content Include="Imagenes\PDF_032x032.png" />
+    <Content Include="Imagenes\Zorro_Logo_01.png" />
+    <Content Include="InventarioZorro.ico" />
+    <Content Include="Resources\excelExport.ico" />
+    <Content Include="Resources\excelExport.png" />
+    <None Include="Resources\load.gif" />
+    <None Include="Resources\Fondo.bmp" />
+    <None Include="Resources\FondoBlanco.png" />
+    <None Include="Resources\Fondo.png" />
+    <None Include="Resources\Guardar.png" />
+    <None Include="Resources\imprimir.png" />
+    <None Include="Resources\Terminar.png" />
+    <None Include="Resources\UserLog.png" />
+    <None Include="Resources\candado.png" />
+    <None Include="Resources\Contraseña.png" />
+    <None Include="Resources\Usuario.png" />
+    <None Include="Resources\Logo-zorro.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\WS_EvidenciasTienda\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Evidencia\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
